@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module One Sociology Learning Lab</title>
+<style>
+  :root{
+    --navy:#243447; --blue:#355c7d; --purple:#6c5b7b; --mint:#eefaf2;
+    --sky:#eef4ff; --cream:#fff9ec; --lav:#f5f0ff; --rose:#fff1f1;
+    --aqua:#eefbff; --paper:#ffffff; --muted:#637083;
+    --shadow:0 10px 26px rgba(36,52,71,.14); --radius:22px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--navy);
+    background:radial-gradient(circle at 10% 5%, rgba(238,244,255,.95), transparent 24rem),
+               radial-gradient(circle at 90% 10%, rgba(245,240,255,.95), transparent 26rem),
+               linear-gradient(180deg,#fffaf2,#f7fbff 60%,#fffaf2);
+    line-height:1.65;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:22px}
+  .hero{
+    background:linear-gradient(135deg,var(--blue),var(--purple)); border-radius:28px;
+    padding:34px; color:white; text-align:center; box-shadow:var(--shadow); overflow:hidden; position:relative;
+  }
+  .hero:before{
+    content:""; position:absolute; inset:-80px;
+    background:radial-gradient(circle at 20% 15%, rgba(255,255,255,.25), transparent 12rem),
+               radial-gradient(circle at 80% 30%, rgba(255,249,236,.24), transparent 14rem);
+  }
+  .hero > *{position:relative}
+  .hero img{border-radius:20px;max-width:180px;width:40%;height:auto}
+  h1{font-size:clamp(2.1rem,5vw,3.8rem);margin:18px 0 8px;line-height:1.05}
+  .hero p{font-size:1.12rem;max-width:820px;margin:0 auto}
+  section{
+    background:rgba(255,255,255,.94); border:1px solid rgba(36,52,71,.12);
+    border-radius:var(--radius); padding:24px; margin:22px 0; box-shadow:var(--shadow);
+  }
+  h2{font-size:clamp(1.5rem,3vw,2.15rem);margin:0 0 12px;color:#2f4d72}
+  h3{margin:10px 0 8px;color:#31465f}
+  .tracker{
+    position:sticky; top:0; z-index:5; background:rgba(255,250,242,.95);
+    border:1px solid rgba(36,52,71,.12); border-radius:0 0 18px 18px;
+    padding:14px 16px; margin:0 0 20px; box-shadow:0 8px 18px rgba(36,52,71,.08);
+    backdrop-filter:blur(7px);
+  }
+  .track-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .checklist{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{border-radius:999px;padding:7px 10px;background:#edf2f8;color:#536174;font-weight:700;font-size:.9rem}
+  .pill.done{background:#dff5e8;color:#24563a}
+  .bar{height:12px;background:#e8edf5;border-radius:999px;overflow:hidden;margin-top:9px}
+  .bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4f81c7,#6c5b7b,#d4a017);transition:.3s}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .flip{
+    min-height:215px;border:0;padding:0;border-radius:18px;background:transparent;color:inherit;
+    box-shadow:none;perspective:1000px;cursor:pointer;
+  }
+  .flip-inner{position:relative;display:block;width:100%;min-height:215px;transition:transform .55s;transform-style:preserve-3d}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .front,.back{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:18px;
+    box-shadow:0 8px 18px rgba(36,52,71,.08);border:1px solid rgba(36,52,71,.12);text-align:left;
+  }
+  .front{background:var(--sky)}
+  .back{background:white;transform:rotateY(180deg)}
+  .flip:nth-child(2n) .front{background:var(--mint)}
+  .flip:nth-child(3n) .front{background:var(--cream)}
+  .flip:nth-child(4n) .front{background:var(--lav)}
+  .flip:nth-child(5n) .front{background:var(--rose)}
+  .flip:nth-child(6n) .front{background:var(--aqua)}
+  .emoji{font-size:2rem;display:block}
+  button{
+    font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 14px;cursor:pointer;
+    background:#355c7d;color:white;transition:.18s ease;
+  }
+  button:hover,button:focus{transform:translateY(-2px);outline:3px solid rgba(53,92,125,.22)}
+  .choice{
+    display:block;width:100%;text-align:left;background:#f7f9fc;color:var(--navy);
+    border:1px solid rgba(36,52,71,.14);box-shadow:none;border-radius:15px;margin:8px 0;
+  }
+  .choice.correct{background:#e4f8ea;border-color:#4e9c68}
+  .choice.wrong{background:#ffecef;border-color:#c94c4c}
+  .feedback{
+    margin-top:12px;padding:13px;border-radius:16px;background:#f4f7fb;
+    border-left:6px solid #4f81c7;min-height:58px;
+  }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .lens-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .lens-output{padding:18px;border-radius:18px;background:#f7f4ff;border-left:7px solid #6c5b7b;min-height:105px}
+  .mini-card{background:#f8fbff;border:1px solid rgba(36,52,71,.12);border-radius:18px;padding:16px}
+  .complete{display:none;background:linear-gradient(135deg,#eefaf2,#fff9ec);border:2px solid #4e9c68}
+  .complete.show{display:block}
+  .muted{color:var(--muted);font-size:.95rem}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .secondary{background:#edf2f8;color:#243447}
+  textarea{width:100%;font:inherit;border:1px solid rgba(36,52,71,.18);border-radius:14px;padding:11px;background:white;min-height:115px;resize:vertical}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.hero{padding:24px}.wrap{padding:14px}}
+  @media print{
+    .tracker,button,.actions{display:none!important} body{background:white}
+    section,.hero{box-shadow:none;break-inside:avoid}
+    .back{transform:none;position:relative}.front{display:none}.flip-inner{transform:none!important}.flip{min-height:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="https://rccc.instructure.com/courses/359/files/16535/preview" alt="Image stating module concepts.">
+    <h1>Module One Sociology Learning Lab</h1>
+    <p>Explore key concepts through flip cards, quick checks, theory lenses, and short detective cases. The goal is not just memorizing terms — it is practicing how sociologists think.</p>
+  </div>
+
+  <div class="tracker">
+    <div class="track-row">
+      <strong>Successful Completion Tracker</strong>
+      <span id="progressText">0 of 5 sections completed</span>
+    </div>
+    <div class="checklist">
+      <span class="pill" id="p-concepts">Explore Concepts</span>
+      <span class="pill" id="p-status">Status vs Role</span>
+      <span class="pill" id="p-theory">Theory Lens</span>
+      <span class="pill" id="p-detective">Detective Cases</span>
+      <span class="pill" id="p-final">Final Challenge</span>
+    </div>
+    <div class="bar"><span id="progressBar"></span></div>
+  </div>
+
+  <section>
+    <h2>1. Concept Flip Cards</h2>
+    <p>Click each card to reveal the definition and example. This lets you review the concepts before applying them.</p>
+    <div class="grid">
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">🎓</span><h3>Status</h3><p>Click to reveal.</p></span><span class="back"><h3>Status</h3><p>A position a person holds in society.</p><p><strong>Examples:</strong> student, teacher, parent, employee.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">🎭</span><h3>Role</h3><p>Click to reveal.</p></span><span class="back"><h3>Role</h3><p>The expected behaviors, responsibilities, and actions connected to a status.</p><p><strong>Example:</strong> a student studies, attends class, and completes work.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">📏</span><h3>Norms</h3><p>Click to reveal.</p></span><span class="back"><h3>Norms</h3><p>Shared rules and expectations that guide behavior.</p><p><strong>Example:</strong> waiting your turn in line.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">🏛️</span><h3>Social Institution</h3><p>Click to reveal.</p></span><span class="back"><h3>Social Institution</h3><p>A large organized system that meets society’s basic needs.</p><p><strong>Examples:</strong> family, education, government, religion, economy.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">🌎</span><h3>Culture</h3><p>Click to reveal.</p></span><span class="back"><h3>Culture</h3><p>Shared values, beliefs, symbols, language, and behaviors that shape a group’s way of life.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">⭐</span><h3>Values</h3><p>Click to reveal.</p></span><span class="back"><h3>Values</h3><p>Shared beliefs about what is important, desirable, moral, or worthwhile.</p><p><strong>Example:</strong> valuing freedom, family, education, or success.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">💭</span><h3>Beliefs</h3><p>Click to reveal.</p></span><span class="back"><h3>Beliefs</h3><p>Ideas or assumptions people accept as true.</p><p><strong>Example:</strong> believing hard work leads to success.</p></span></span></button>
+      <button class="flip"><span class="flip-inner"><span class="front"><span class="emoji">🎧</span><h3>Subculture</h3><p>Click to reveal.</p></span><span class="back"><h3>Subculture</h3><p>A smaller group within a larger culture with its own norms, values, symbols, or interests.</p><p><strong>Example:</strong> gamers, skaters, theater students, sports fans.</p></span></span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Status vs Role Challenge</h2>
+    <p><strong>Status</strong> is the position. <strong>Role</strong> is the behavior expected from that position.</p>
+    <div class="two">
+      <div class="mini-card">
+        <h3 id="srPrompt">Teacher</h3>
+        <button class="choice sr" data-answer="status">Status</button>
+        <button class="choice sr" data-answer="role">Role</button>
+        <div class="feedback" id="srFeedback">Choose the best answer.</div>
+      </div>
+      <div class="mini-card">
+        <h3>Status vs Role Score</h3>
+        <p><span id="srScore">0</span> of 4 correct</p>
+        <button id="nextSR" class="secondary">Next Example</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Theory Lens Explorer</h2>
+    <p>One situation can be explained in different ways depending on the theoretical perspective.</p>
+    <div class="mini-card">
+      <h3>Scenario: A school requires students to wear uniforms.</h3>
+      <div class="lens-buttons">
+        <button data-lens="functionalism">⚙️ Functionalism</button>
+        <button data-lens="conflict">⚔️ Conflict Theory</button>
+        <button data-lens="symbolic">💬 Symbolic Interactionism</button>
+      </div>
+      <div class="lens-output" id="lensOutput">Choose a theory lens to see how that perspective explains the same situation.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Sociologist Detective Cases</h2>
+    <p>Read the case and choose the concept that best fits.</p>
+    <div class="grid">
+      <div class="mini-card detective">
+        <h3>Case 1</h3><p>Jordan joins a gaming community. Members use special language, share jokes, and have their own traditions.</p>
+        <button class="choice dc" data-correct="false">Social Institution</button>
+        <button class="choice dc" data-correct="true">Subculture</button>
+        <button class="choice dc" data-correct="false">Role</button>
+        <div class="feedback">Choose an answer.</div>
+      </div>
+      <div class="mini-card detective">
+        <h3>Case 2</h3><p>A society teaches children that education is important and worth pursuing.</p>
+        <button class="choice dc" data-correct="true">Value</button>
+        <button class="choice dc" data-correct="false">Status</button>
+        <button class="choice dc" data-correct="false">Norm</button>
+        <div class="feedback">Choose an answer.</div>
+      </div>
+      <div class="mini-card detective">
+        <h3>Case 3</h3><p>People stand quietly in line and wait their turn at a coffee shop.</p>
+        <button class="choice dc" data-correct="false">Belief</button>
+        <button class="choice dc" data-correct="true">Norm</button>
+        <button class="choice dc" data-correct="false">Conflict Theory</button>
+        <div class="feedback">Choose an answer.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Social Construction Challenge</h2>
+    <p>Social construction of reality means people develop shared understandings of what is “real” through interaction, culture, and experience.</p>
+    <div class="two">
+      <div class="mini-card finalq">
+        <h3>Why is money valuable?</h3>
+        <button class="choice fq" data-correct="false">Because paper is naturally valuable.</button>
+        <button class="choice fq" data-correct="true">Because society agrees it has value.</button>
+        <div class="feedback">Choose an answer.</div>
+      </div>
+      <div class="mini-card finalq">
+        <h3>Why does a red traffic light mean stop?</h3>
+        <button class="choice fq" data-correct="true">Because society created and shared that meaning.</button>
+        <button class="choice fq" data-correct="false">Because red naturally forces people to stop.</button>
+        <div class="feedback">Choose an answer.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="complete" id="completeBox">
+    <h2>Successful Completion</h2>
+    <p><strong>Nice work.</strong> You completed the Module One Sociology Learning Lab.</p>
+    <p>You practiced: status, role, norms, culture, values, beliefs, subculture, social institutions, functionalism, conflict theory, symbolic interactionism, and social construction of reality.</p>
+  </section>
+
+  <section>
+    <h2>Optional Reflection</h2>
+    <p>Choose one concept from this page and explain how it appears in your everyday life.</p>
+    <textarea placeholder="Type your private notes here. Nothing is submitted or saved from this page."></textarea>
+    <div class="actions">
+      <button onclick="window.print()">Print / Save as PDF</button>
+      <button class="secondary" id="resetBtn">Reset Activity</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const completed = {concepts:false,status:false,theory:false,detective:false,final:false};
+  function updateTracker(){
+    const total = Object.values(completed).filter(Boolean).length;
+    document.getElementById('progressText').textContent = total + ' of 5 sections completed';
+    document.getElementById('progressBar').style.width = (total/5*100) + '%';
+    const map = {concepts:'p-concepts',status:'p-status',theory:'p-theory',detective:'p-detective',final:'p-final'};
+    Object.keys(map).forEach(k=>document.getElementById(map[k]).classList.toggle('done', completed[k]));
+    if(total === 5) document.getElementById('completeBox').classList.add('show');
+  }
+
+  let flippedCount = 0;
+  document.querySelectorAll('.flip').forEach(card=>{
+    card.addEventListener('click',()=>{
+      if(!card.classList.contains('flipped')) flippedCount++;
+      card.classList.toggle('flipped');
+      if(flippedCount >= 4){ completed.concepts = true; updateTracker(); }
+    });
+  });
+
+  const srItems = [
+    {text:'Teacher', answer:'status', explain:'Teacher is a status because it is a position in society.'},
+    {text:'Grading assignments', answer:'role', explain:'Grading assignments is a role because it is an expected behavior connected to the teacher status.'},
+    {text:'Parent', answer:'status', explain:'Parent is a status because it is a position in a family and society.'},
+    {text:'Providing care and guidance', answer:'role', explain:'Providing care and guidance is a role because it is an expected behavior connected to the parent status.'}
+  ];
+  let srIndex=0, srScore=0, srAnswered=false;
+  function loadSR(){
+    document.getElementById('srPrompt').textContent=srItems[srIndex].text;
+    document.getElementById('srFeedback').textContent='Choose the best answer.';
+    document.querySelectorAll('.sr').forEach(b=>b.classList.remove('correct','wrong'));
+    srAnswered=false;
+  }
+  document.querySelectorAll('.sr').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(srAnswered) return;
+      srAnswered=true;
+      const item=srItems[srIndex];
+      if(btn.dataset.answer===item.answer){
+        btn.classList.add('correct'); srScore++;
+        document.getElementById('srFeedback').innerHTML='✅ Correct. '+item.explain;
+      }else{
+        btn.classList.add('wrong');
+        document.getElementById('srFeedback').innerHTML='Not quite. '+item.explain;
+      }
+      document.getElementById('srScore').textContent=srScore;
+      if(srIndex===srItems.length-1){ completed.status=true; updateTracker(); }
+    });
+  });
+  document.getElementById('nextSR').addEventListener('click',()=>{
+    if(srIndex < srItems.length-1){srIndex++; loadSR();}
+  });
+
+  document.querySelectorAll('[data-lens]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const lens=btn.dataset.lens;
+      const out=document.getElementById('lensOutput');
+      if(lens==='functionalism') out.innerHTML='<strong>Functionalism:</strong> Uniforms may help create order, predictability, group belonging, and school stability.';
+      if(lens==='conflict') out.innerHTML='<strong>Conflict Theory:</strong> Uniforms may reflect authority, inequality, control, and debates over who has the power to set rules.';
+      if(lens==='symbolic') out.innerHTML='<strong>Symbolic Interactionism:</strong> Students may attach meanings to uniforms and use small details to express identity or group belonging.';
+      completed.theory=true; updateTracker();
+    });
+  });
+
+  let detectiveCorrect=0;
+  document.querySelectorAll('.detective').forEach(card=>{
+    let answered=false;
+    card.querySelectorAll('.dc').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered) return;
+        answered=true;
+        const fb=card.querySelector('.feedback');
+        if(btn.dataset.correct==='true'){
+          btn.classList.add('correct'); detectiveCorrect++;
+          fb.innerHTML='✅ Correct. This is the concept that best fits the case.';
+        }else{
+          btn.classList.add('wrong');
+          fb.innerHTML='Not quite. Review the case and the concept definitions above.';
+        }
+        if(detectiveCorrect>=2){completed.detective=true; updateTracker();}
+      });
+    });
+  });
+
+  let finalCorrect=0;
+  document.querySelectorAll('.finalq').forEach(card=>{
+    let answered=false;
+    card.querySelectorAll('.fq').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered) return;
+        answered=true;
+        const fb=card.querySelector('.feedback');
+        if(btn.dataset.correct==='true'){
+          btn.classList.add('correct'); finalCorrect++;
+          fb.innerHTML='✅ Correct. This meaning is socially created and shared.';
+        }else{
+          btn.classList.add('wrong');
+          fb.innerHTML='Not quite. Social construction focuses on shared meanings created by people.';
+        }
+        if(finalCorrect>=2){completed.final=true; updateTracker();}
+      });
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click',()=>location.reload());
+</script>
+</body>
+</html>
